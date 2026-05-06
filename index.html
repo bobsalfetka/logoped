@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Логопед - Помогаю детям говорить</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Albert+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --forest: #192A1A;
+  --forest2:#21361E;
+  --cream:  #F6F1E8;
+  --linen:  #EDE8DC;
+  --linen2: #E3DCCF;
+  --terra:  #B55730;
+  --terra-l:#CC7050;
+  --gold:   #C49840;
+  --sage:   #7EA882;
+  --sage-l: #AECFB2;
+  --mid:    #8A8070;
+  --line-l: rgba(25,42,26,.1);
+  --line-d: rgba(246,241,232,.1);
+  --fn: 'Abril Fatface',serif;
+  --fb: 'Albert Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--cream);color:var(--forest);overflow-x:hidden;cursor:none}
+
+/* ── CURSOR ── */
+#cur{width:12px;height:12px;border-radius:50%;background:var(--terra);position:fixed;top:0;left:0;pointer-events:none;z-index:9999;mix-blend-mode:multiply;transition:width .25s,height .25s,border-radius .25s}
+#cur-r{width:36px;height:36px;border:1px solid rgba(181,87,48,.4);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transition:all .07s linear}
+#cur.h{width:52px;height:52px;border-radius:0;background:rgba(181,87,48,.12)}
+#cur-r.h{opacity:0}
+
+/* ── FLOATS ── */
+.floats{position:fixed;left:24px;bottom:80px;z-index:500;display:flex;flex-direction:column;gap:8px}
+.fl{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:none;transition:transform .2s;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+.fl:hover{transform:scale(1.1)}
+.fl-wa{background:#25D366}.fl-tg{background:#229ED9}
+.fl svg{width:22px;height:22px;fill:#fff}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:400;mix-blend-mode:normal}
+.nav-inner{max-width:1240px;margin:0 auto;padding:28px 56px;display:flex;align-items:center;justify-content:space-between;transition:padding .4s}
+nav.s .nav-inner{padding:16px 56px}
+nav.s{background:rgba(25,42,26,.95);backdrop-filter:blur(16px)}
+.nav-logo{font-family:var(--fn);font-size:20px;color:var(--cream);text-decoration:none;letter-spacing:.04em}
+.nav-logo span{color:var(--sage-l)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{font-size:12px;font-weight:500;letter-spacing:.06em;color:rgba(246,241,232,.6);text-decoration:none;transition:color .2s;text-transform:uppercase}
+.nav-links a:hover{color:var(--cream)}
+.nav-cta{padding:10px 26px;border:1px solid rgba(246,241,232,.3);color:var(--cream);font-family:var(--fb);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:transparent;cursor:none;transition:all .25s}
+.nav-cta:hover{background:var(--terra);border-color:var(--terra)}
+
+/* ── HERO ── */
+.hero{background:var(--forest);min-height:100vh;position:relative;overflow:hidden;display:flex;align-items:flex-end}
+/* Grain */
+.hero-grain{position:absolute;inset:0;opacity:.05;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* Animated blob */
+.hero-blob{position:absolute;z-index:0;pointer-events:none;right:-10%;top:-20%;width:70%;opacity:.08}
+.hero-blob path{fill:var(--sage);animation:morph 12s ease-in-out infinite}
+@keyframes morph{
+  0%,100%{d:path("M420,220 C440,120 360,40 260,30 C160,20 60,90 40,190 C20,290 80,390 180,420 C280,450 400,320 420,220Z")}
+  33%{d:path("M400,200 C460,100 380,20 260,20 C140,20 40,100 30,220 C20,340 100,420 220,440 C340,460 340,300 400,200Z")}
+  66%{d:path("M440,240 C460,140 380,40 260,30 C140,20 40,120 30,240 C20,360 120,440 240,440 C360,440 420,340 440,240Z")}
+}
+
+/* Decorative circle */
+.hero-circle{position:absolute;width:500px;height:500px;border-radius:50%;border:1px solid rgba(246,241,232,.06);top:50%;left:50%;transform:translate(-50%,-50%);z-index:0}
+.hero-circle::before{content:'';position:absolute;inset:40px;border-radius:50%;border:1px solid rgba(246,241,232,.04)}
+
+/* Botanical SVG decoration */
+.hero-botanical{position:absolute;right:56px;top:50%;transform:translateY(-50%);z-index:1;opacity:.12;pointer-events:none}
+
+.hero-content{position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto;padding:0 56px 80px;display:grid;grid-template-columns:1fr 380px;gap:60px;align-items:end}
+
+.hero-l{}
+.h-eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:28px;
+  opacity:0;animation:aUp .5s .1s forwards}
+.he-line{width:32px;height:1px;background:var(--terra)}
+.he-text{font-size:10px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--terra)}
+
+.hero-h{margin-bottom:36px}
+.hero-h .hl{overflow:hidden}
+.hero-h .hl span{display:block;clip-path:inset(0 0 105% 0);animation:clipUp .9s cubic-bezier(.16,1,.3,1) forwards}
+.hl1 span{font-family:var(--fn);font-size:clamp(70px,10vw,140px);line-height:.9;color:var(--cream);animation-delay:.2s}
+.hl2 span{font-family:var(--fn);font-size:clamp(70px,10vw,140px);line-height:.9;color:transparent;-webkit-text-stroke:1px rgba(246,241,232,.3);animation-delay:.38s}
+.hl3 span{font-size:clamp(16px,2vw,24px);font-weight:300;font-style:italic;color:var(--sage-l);letter-spacing:.04em;padding-top:12px;display:block;animation-delay:.56s}
+
+.hero-bottom{display:flex;align-items:flex-end;justify-content:space-between;
+  opacity:0;animation:aUp .7s .9s forwards}
+.hb-desc{font-size:15px;font-weight:300;line-height:1.9;color:rgba(246,241,232,.55);max-width:380px}
+.hb-btns{display:flex;gap:12px;flex-shrink:0}
+.btn-terra{padding:14px 36px;background:var(--terra);color:var(--cream);font-family:var(--fb);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:none;border:none;transition:background .25s,transform .2s;display:inline-block}
+.btn-terra:hover{background:var(--terra-l);transform:translateY(-2px)}
+.btn-ghost-d{padding:13px 28px;border:1px solid rgba(246,241,232,.2);color:rgba(246,241,232,.7);font-family:var(--fb);font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:none;background:transparent;transition:all .25s;display:inline-block}
+.btn-ghost-d:hover{border-color:var(--sage-l);color:var(--sage-l)}
+
+.hero-r{position:relative;
+  opacity:0;animation:fadeIn .8s .5s forwards}
+.hero-photo-frame{position:relative;overflow:hidden}
+.hpf-img{width:100%;aspect-ratio:.75;background:linear-gradient(160deg,#3A5C40 0%,#2A4430 50%,#1A3020 100%);position:relative}
+.hpf-img::after{content:'Специалист';position:absolute;bottom:0;left:0;right:0;padding:28px 24px;font-family:var(--fn);font-style:italic;font-size:22px;color:var(--cream);background:linear-gradient(to top,rgba(25,42,26,.9),transparent)}
+/* Orange accent frame corner */
+.hpf-corner{position:absolute;top:-12px;right:-12px;width:80px;height:80px;border-top:3px solid var(--terra);border-right:3px solid var(--terra);z-index:1}
+.hpf-corner-b{position:absolute;bottom:-12px;left:-12px;width:80px;height:80px;border-bottom:3px solid var(--terra);border-left:3px solid var(--terra);z-index:1}
+
+/* Status card */
+.hero-status{background:var(--cream);padding:16px 20px;margin-top:2px;display:flex;align-items:center;gap:14px}
+.hs-dot{width:8px;height:8px;border-radius:50%;background:#52C878;box-shadow:0 0 8px rgba(82,200,120,.5);animation:hs-pulse 2s infinite;flex-shrink:0}
+@keyframes hs-pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hs-text{font-size:13px;font-weight:400;color:var(--forest);line-height:1.5}
+.hs-text strong{font-weight:600;display:block}
+
+/* Scroll arrow */
+.hero-scroll{position:absolute;bottom:32px;right:56px;z-index:3;display:flex;align-items:center;gap:12px;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(246,241,232,.3);
+  opacity:0;animation:aUp .5s 1.4s forwards}
+.hs-arrow{width:32px;height:32px;border:1px solid rgba(246,241,232,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:rgba(246,241,232,.4)}
+
+/* ── CREDENTIALS STRIP ── */
+.cred-strip{background:var(--terra);padding:18px 56px;overflow:hidden}
+.cs-inner{max-width:1240px;margin:0 auto;display:flex;gap:0;justify-content:space-between;align-items:center}
+.cs-item{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.cs-n{font-family:var(--fn);font-size:28px;color:var(--cream);line-height:1}
+.cs-l{font-size:11px;font-weight:400;color:rgba(246,241,232,.7);letter-spacing:.04em;line-height:1.4}
+.cs-sep{width:1px;height:36px;background:rgba(246,241,232,.2)}
+
+/* ── DISORDERS ── */
+.disorders{background:var(--cream);padding:80px 56px}
+.dis-inner{max-width:1240px;margin:0 auto}
+.dis-header{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;margin-bottom:56px}
+.dh-tag{font-size:10px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--terra);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.dh-tag::before{content:'';display:block;width:16px;height:1px;background:var(--terra)}
+.dh-h2{font-family:var(--fn);font-size:clamp(26px,4vw,48px);color:var(--forest);line-height:1.1}
+.dh-p{font-size:14px;font-weight:300;line-height:1.9;color:var(--mid);text-align:right}
+
+/* ACCORDION ROWS */
+.dis-list{border-top:1px solid var(--line-l)}
+.dis-row{border-bottom:1px solid var(--line-l);overflow:hidden}
+.dr-trigger{width:100%;display:grid;grid-template-columns:80px 1fr auto 80px;gap:32px;align-items:center;padding:28px 0;background:transparent;border:none;text-align:left;cursor:none;transition:padding-left .3s}
+.dr-trigger:hover{padding-left:12px}
+.dr-num{font-family:var(--fn);font-size:14px;color:rgba(25,42,26,.25)}
+.dr-name{font-family:var(--fn);font-size:clamp(20px,2.5vw,30px);color:var(--forest);transition:color .25s}
+.dis-row.open .dr-name,.dr-trigger:hover .dr-name{color:var(--terra)}
+.dr-age{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--sage);white-space:nowrap}
+.dr-icon{width:36px;height:36px;border:1px solid var(--line-l);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--mid);transition:all .3s;flex-shrink:0}
+.dis-row.open .dr-icon{transform:rotate(45deg);background:var(--terra);color:var(--cream);border-color:var(--terra)}
+.dr-body{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.16,1,.3,1)}
+.dis-row.open .dr-body{max-height:280px}
+.dr-inner{display:grid;grid-template-columns:80px 1fr 1fr;gap:32px;padding:0 0 32px;align-items:start}
+.dr-spacer{}
+.dr-desc{font-size:14px;font-weight:300;line-height:1.9;color:var(--mid)}
+.dr-signs{display:flex;flex-direction:column;gap:10px}
+.dr-sign{display:flex;align-items:flex-start;gap:10px;font-size:13px;font-weight:300;color:var(--mid)}
+.dr-sign::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--terra);flex-shrink:0;margin-top:5px}
+.dr-cta-wrap{margin-top:16px}
+.dr-cta{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);text-decoration:none;cursor:none;transition:gap .2s}
+.dr-cta:hover{gap:14px}
+
+/* ── ABOUT ── */
+.about{background:var(--forest2);padding:80px 56px;position:relative;overflow:hidden}
+/* Botanical bg element */
+.about-botanical{position:absolute;right:0;top:50%;transform:translateY(-50%);opacity:.06;pointer-events:none}
+.about-inner{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;position:relative;z-index:1}
+.about-l{}
+.al-tag{font-size:10px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--sage-l);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.al-tag::before{content:'';display:block;width:16px;height:1px;background:var(--sage-l)}
+.al-h2{font-family:var(--fn);font-size:clamp(26px,4vw,48px);color:var(--cream);line-height:1.1;margin-bottom:28px}
+.al-p{font-size:14px;font-weight:300;line-height:1.9;color:rgba(246,241,232,.55);margin-bottom:16px}
+.al-quote{border-left:3px solid var(--terra);padding:20px 24px;margin:32px 0}
+.alq-text{font-family:var(--fn);font-style:italic;font-size:20px;color:var(--cream);line-height:1.5}
+.alq-src{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--sage-l);margin-top:10px}
+
+/* Timeline */
+.edu-timeline{position:relative;display:flex;flex-direction:column;gap:0}
+.edu-timeline::before{content:'';position:absolute;left:23px;top:24px;bottom:24px;width:1px;background:rgba(246,241,232,.1)}
+.et-item{display:flex;gap:24px;padding:20px 0;position:relative}
+.et-dot{width:46px;height:46px;border-radius:50%;background:var(--forest);border:1px solid rgba(246,241,232,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;z-index:1;font-family:var(--fn);font-size:11px;color:var(--sage-l);transition:background .3s,border-color .3s}
+.et-item:hover .et-dot{background:var(--terra);border-color:var(--terra);color:var(--cream)}
+.et-body{}
+.et-year{font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--terra);margin-bottom:4px}
+.et-title{font-size:14px;font-weight:600;color:var(--cream);margin-bottom:2px}
+.et-place{font-size:12px;font-weight:300;color:rgba(246,241,232,.4)}
+
+/* Photo panel right */
+.about-r{}
+.about-photo-stack{position:relative;height:520px}
+.aps-main{position:absolute;top:0;right:0;width:78%;aspect-ratio:.75;overflow:hidden}
+.aps-main-img{width:100%;height:100%;background:linear-gradient(155deg,#3A5040,#263A2C,#1A2820)}
+.aps-accent{position:absolute;bottom:40px;left:0;width:55%;aspect-ratio:1;overflow:hidden;border:4px solid var(--forest2)}
+.aps-accent-img{width:100%;height:100%;background:linear-gradient(145deg,#4A5C3A,#303E24,#202A18)}
+.aps-label{position:absolute;top:20px;left:20px;background:var(--terra);padding:8px 16px;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--cream)}
+.aps-counter{position:absolute;bottom:-20px;right:20px;background:var(--cream);padding:16px 24px;text-align:center}
+.apc-n{font-family:var(--fn);font-size:36px;color:var(--terra);line-height:1}
+.apc-l{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);margin-top:2px}
+
+/* ── METHODS ── */
+.methods{background:var(--cream);padding:80px 56px}
+.methods-inner{max-width:1240px;margin:0 auto}
+.methods-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px}
+.mt-h{font-family:var(--fn);font-size:clamp(26px,4vw,48px);color:var(--forest);line-height:1.1}
+.mt-p{font-size:14px;font-weight:300;line-height:1.9;color:var(--mid);max-width:380px;text-align:right}
+.methods-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px}
+.mc{background:var(--linen);padding:48px 44px;position:relative;overflow:hidden;cursor:none;transition:background .3s}
+.mc:hover{background:var(--linen2)}
+.mc:nth-child(2),.mc:nth-child(3){background:var(--forest);transition:background .3s}
+.mc:nth-child(2):hover,.mc:nth-child(3):hover{background:var(--forest2)}
+.mc:nth-child(2) .mc-title,.mc:nth-child(3) .mc-title{color:var(--cream)}
+.mc:nth-child(2) .mc-desc,.mc:nth-child(3) .mc-desc{color:rgba(246,241,232,.5)}
+.mc:nth-child(2) .mc-num,.mc:nth-child(3) .mc-num{color:rgba(246,241,232,.06)}
+.mc:nth-child(2) .mc-tag,.mc:nth-child(3) .mc-tag{color:var(--sage-l)}
+.mc-num{font-family:var(--fn);font-size:90px;color:rgba(25,42,26,.05);line-height:1;position:absolute;top:-10px;right:20px}
+.mc-tag{font-size:9px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--terra);margin-bottom:20px}
+.mc-title{font-family:var(--fn);font-size:24px;color:var(--forest);margin-bottom:14px;line-height:1.2}
+.mc-desc{font-size:13px;font-weight:300;line-height:1.8;color:var(--mid)}
+
+/* ── HOW ── */
+.how{background:var(--linen);padding:80px 56px;border-top:1px solid var(--line-l)}
+.how-inner{max-width:1240px;margin:0 auto}
+.how-head{text-align:center;margin-bottom:72px}
+.how-tag{font-size:10px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--terra);margin-bottom:14px;display:flex;align-items:center;justify-content:center;gap:12px}
+.how-tag::before,.how-tag::after{content:'';display:block;width:24px;height:1px;background:var(--terra)}
+.how-h2{font-family:var(--fn);font-size:clamp(26px,4vw,48px);color:var(--forest);line-height:1.1}
+.how-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.how-steps::before{content:'';position:absolute;top:28px;left:12.5%;right:12.5%;height:1px;background:linear-gradient(to right, transparent, var(--sage), var(--terra), var(--sage), transparent)}
+.how-step{padding:0 24px;text-align:center}
+.hws-ball{width:56px;height:56px;border-radius:50%;background:var(--cream);border:1px solid var(--line-l);margin:0 auto 28px;display:flex;align-items:center;justify-content:center;font-family:var(--fn);font-size:20px;color:var(--forest);position:relative;z-index:1;transition:background .3s,color .3s,border-color .3s;cursor:none}
+.how-step:hover .hws-ball{background:var(--terra);color:var(--cream);border-color:var(--terra)}
+.hws-title{font-family:var(--fn);font-size:18px;color:var(--forest);margin-bottom:10px}
+.hws-desc{font-size:13px;font-weight:300;line-height:1.8;color:var(--mid)}
+
+/* ── BOOKING ── */
+.booking{background:var(--forest);padding:80px 56px;position:relative;overflow:hidden}
+.booking-grain{position:absolute;inset:0;opacity:.04;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.booking-inner{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1fr 1.4fr;gap:80px;align-items:start;position:relative;z-index:1}
+.bl{}
+.bl-tag{font-size:10px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--terra);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.bl-tag::before{content:'';display:block;width:16px;height:1px;background:var(--terra)}
+.bl h2{font-family:var(--fn);font-size:clamp(26px,4vw,48px);color:var(--cream);margin-bottom:24px;line-height:1.1}
+.bl p{font-size:14px;font-weight:300;line-height:1.9;color:rgba(246,241,232,.5);margin-bottom:44px}
+.b-contacts{display:flex;flex-direction:column;gap:10px}
+.bcon{display:flex;align-items:center;gap:14px;padding:14px 18px;background:rgba(246,241,232,.05);border:1px solid rgba(246,241,232,.08);text-decoration:none;cursor:none;transition:background .2s,border-color .2s}
+.bcon:hover{background:rgba(246,241,232,.08);border-color:rgba(246,241,232,.15)}
+.bcon-icon{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;flex-shrink:0}
+.bci-wa{background:rgba(37,211,102,.15);color:#25D366}
+.bci-tg{background:rgba(34,158,217,.15);color:#229ED9}
+.bci-ph{background:rgba(181,87,48,.15);color:var(--terra)}
+.bcon-icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+.bcon-t strong{display:block;font-size:13px;font-weight:600;color:var(--cream)}
+.bcon-t span{font-size:12px;font-weight:300;color:rgba(246,241,232,.4)}
+
+/* FORM */
+.bf{background:var(--cream);padding:44px}
+.bf-h{font-family:var(--fn);font-size:24px;color:var(--forest);margin-bottom:6px}
+.bf-sub{font-size:13px;font-weight:300;color:var(--mid);margin-bottom:32px;line-height:1.7}
+/* Service chips */
+.srv-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.sc{padding:9px 18px;border:1px solid var(--line-l);background:transparent;font-family:var(--fb);font-size:12px;font-weight:500;color:var(--mid);cursor:none;transition:all .2s;border-radius:40px}
+.sc.sel,.sc:hover{border-color:var(--terra);color:var(--forest);background:rgba(181,87,48,.08)}
+/* Calendar */
+.cal-lbl{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--mid);margin-bottom:12px}
+.cal-nav-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cal-mn{font-family:var(--fn);font-size:16px;color:var(--forest)}
+.cal-nb{background:none;border:none;cursor:none;color:var(--mid);width:28px;height:28px;font-size:16px;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:all .2s;line-height:1}
+.cal-nb:hover{background:var(--linen);color:var(--forest)}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:16px}
+.cal-dw{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);text-align:center;padding:4px 0}
+.cal-d{height:32px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:400;color:var(--forest);cursor:none;transition:all .2s;border-radius:50%}
+.cal-d:hover{background:rgba(181,87,48,.12)}
+.cal-d.tod{background:var(--terra);color:#fff}
+.cal-d.sel{background:var(--forest);color:#fff}
+.cal-d.dim,.cal-d.past{color:rgba(25,42,26,.2);pointer-events:none}
+/* Time */
+.t-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:20px}
+.t-slot{padding:9px 4px;text-align:center;border:1px solid var(--line-l);font-size:12px;font-weight:500;color:var(--mid);cursor:none;background:transparent;transition:all .2s}
+.t-slot:hover,.t-slot.sel{border-color:var(--terra);color:var(--forest);background:rgba(181,87,48,.06)}
+.t-slot.bkd{background:var(--linen2);color:rgba(25,42,26,.2);pointer-events:none;text-decoration:line-through}
+/* Fields */
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.f-field{border-bottom:1px solid var(--line-l);position:relative}
+.f-field input,.f-field select{width:100%;padding:13px 0;background:transparent;border:none;outline:none;font-family:var(--fb);font-size:13px;color:var(--forest);cursor:none;-webkit-appearance:none}
+.f-field select option{background:var(--cream)}
+.f-field input::placeholder{color:rgba(25,42,26,.3);font-style:italic}
+.f-field::after{content:'';position:absolute;bottom:-1px;left:0;width:0;height:2px;background:var(--terra);transition:width .4s}
+.f-field:focus-within::after{width:100%}
+.f-submit{width:100%;margin-top:20px;padding:16px;background:var(--terra);color:var(--cream);font-family:var(--fb);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:none;cursor:none;transition:background .25s}
+.f-submit:hover{background:var(--terra-l)}
+.f-note{font-size:11px;font-style:italic;color:var(--mid);text-align:center;margin-top:10px}
+
+/* ── REVIEWS ── */
+.reviews{background:var(--cream);padding:80px 56px}
+.rev-inner{max-width:1240px;margin:0 auto}
+.rev-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px}
+.rh-tag{font-size:10px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--terra);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.rh-tag::before{content:'';display:block;width:16px;height:1px;background:var(--terra)}
+.rh-h2{font-family:var(--fn);font-size:clamp(24px,3.5vw,44px);color:var(--forest);line-height:1.1}
+.rh-link{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);text-decoration:none;transition:color .2s;display:flex;align-items:center;gap:8px}
+.rh-link:hover{color:var(--terra)}
+/* Masonry-ish layout */
+.rev-layout{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.rev-featured{background:var(--forest);padding:48px;display:flex;flex-direction:column;justify-content:space-between;cursor:none;transition:background .3s}
+.rev-featured:hover{background:var(--forest2)}
+.rf-quote{font-family:var(--fn);font-size:clamp(18px,2vw,26px);font-style:italic;color:var(--cream);line-height:1.5;margin-bottom:32px}
+.rf-result{background:rgba(181,87,48,.2);border:1px solid rgba(181,87,48,.3);padding:14px 18px;margin-bottom:24px}
+.rfr-label{font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--terra);margin-bottom:4px}
+.rfr-text{font-size:13px;font-weight:500;color:var(--cream)}
+.rf-author{display:flex;align-items:center;gap:14px}
+.rfa-av{width:40px;height:40px;border-radius:50%;background:var(--terra);display:flex;align-items:center;justify-content:center;font-family:var(--fn);font-size:17px;color:var(--cream)}
+.rfa-name{font-size:13px;font-weight:600;color:var(--cream)}
+.rfa-sub{font-size:11px;font-weight:300;color:rgba(246,241,232,.5);margin-top:2px}
+.rfa-stars{display:flex;gap:2px;margin-top:4px}
+.rfa-star{color:var(--gold);font-size:11px}
+.rev-col{display:flex;flex-direction:column;gap:16px}
+.rv{background:var(--linen);border:1px solid var(--line-l);padding:28px;cursor:none;transition:transform .3s,box-shadow .3s}
+.rv:hover{transform:translateY(-4px);box-shadow:0 14px 40px rgba(25,42,26,.08)}
+.rv-result{background:rgba(126,168,130,.1);border:1px solid rgba(126,168,130,.2);padding:10px 14px;margin-bottom:16px}
+.rvr-l{font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);margin-bottom:3px}
+.rvr-t{font-size:12px;font-weight:500;color:var(--forest)}
+.rv-text{font-family:var(--fn);font-style:italic;font-size:15px;line-height:1.7;color:var(--forest);margin-bottom:18px}
+.rv-author{display:flex;align-items:center;gap:10px;padding-top:14px;border-top:1px solid var(--line-l)}
+.rva-av{width:32px;height:32px;border-radius:50%;background:var(--sage-l);display:flex;align-items:center;justify-content:center;font-family:var(--fn);font-size:14px;color:var(--forest)}
+.rva-name{font-size:13px;font-weight:600;color:var(--forest)}
+.rva-sub{font-size:11px;font-weight:300;color:var(--mid)}
+.rva-stars{display:flex;gap:2px;margin-top:3px;font-size:10px;color:var(--gold)}
+
+/* ── AI CHAT ── */
+.chat-btn{position:fixed;bottom:20px;right:20px;z-index:600;width:56px;height:56px;border-radius:50%;background:var(--terra);border:none;cursor:none;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(181,87,48,.5);transition:transform .2s,background .2s}
+.chat-btn:hover{transform:scale(1.08);background:var(--terra-l)}
+.chat-btn svg{width:24px;height:24px;stroke:var(--cream);fill:none;stroke-width:1.8;stroke-linecap:round}
+.chat-badge{position:absolute;top:-3px;right:-3px;background:var(--forest);color:var(--cream);font-size:8px;font-weight:700;padding:2px 5px;border-radius:8px}
+.cw{position:fixed;bottom:88px;right:20px;width:360px;background:var(--cream);border:1px solid var(--line-l);z-index:601;box-shadow:0 20px 60px rgba(25,42,26,.2);display:none;flex-direction:column;max-height:520px}
+.cw.open{display:flex}
+.cwh{padding:14px 18px;background:var(--forest);display:flex;align-items:center;justify-content:space-between}
+.cwhi{display:flex;align-items:center;gap:10px}
+.cwh-av{width:32px;height:32px;border-radius:50%;background:var(--terra);display:flex;align-items:center;justify-content:center;font-family:var(--fn);font-size:14px;color:var(--cream)}
+.cwh-name{font-family:var(--fn);font-size:14px;color:var(--cream)}
+.cwh-st{font-size:10px;color:rgba(246,241,232,.5);margin-top:1px;display:flex;align-items:center;gap:5px}
+.cwh-dot{width:6px;height:6px;border-radius:50%;background:#52C878}
+.cwh-x{background:none;border:none;color:rgba(246,241,232,.4);font-size:18px;cursor:none;transition:color .2s;line-height:1}
+.cwh-x:hover{color:var(--cream)}
+.cw-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:160px;max-height:290px}
+.cm{max-width:82%;padding:10px 14px;font-size:13px;line-height:1.7;font-weight:300}
+.cm.bot{background:var(--linen);color:var(--forest);align-self:flex-start;border-radius:0 12px 12px 12px}
+.cm.user{background:var(--terra);color:#fff;align-self:flex-end;border-radius:12px 0 12px 12px}
+.cw-typ{display:flex;gap:4px;align-items:center;padding:9px 13px;background:var(--linen);align-self:flex-start;border-radius:0 12px 12px 12px}
+.cw-typ span{width:6px;height:6px;border-radius:50%;background:var(--mid);animation:td 1.2s infinite}
+.cw-typ span:nth-child(2){animation-delay:.2s}
+.cw-typ span:nth-child(3){animation-delay:.4s}
+@keyframes td{0%,80%,100%{opacity:.3;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+.cw-q{padding:8px 12px;display:flex;gap:6px;flex-wrap:wrap;border-top:1px solid var(--line-l)}
+.cwq{padding:5px 12px;border:1px solid var(--line-l);background:transparent;font-size:11px;font-weight:500;color:var(--mid);cursor:none;border-radius:16px;transition:all .2s;font-family:var(--fb)}
+.cwq:hover{border-color:var(--terra);color:var(--forest)}
+.cw-row{padding:10px 14px;border-top:1px solid var(--line-l);display:flex;gap:8px;align-items:center}
+.cw-inp{flex:1;padding:9px 13px;background:var(--linen);border:1px solid var(--line-l);color:var(--forest);font-family:var(--fb);font-size:13px;outline:none;border-radius:16px;transition:border-color .2s}
+.cw-inp:focus{border-color:var(--terra)}
+.cw-inp::placeholder{color:rgba(25,42,26,.3);font-style:italic}
+.cw-send{width:34px;height:34px;border-radius:50%;background:var(--terra);border:none;cursor:none;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s}
+.cw-send:hover{background:var(--terra-l)}
+.cw-send svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── FOOTER ── */
+footer{background:var(--forest);padding:60px 56px 36px}
+.ft-inner{max-width:1240px;margin:0 auto}
+.ft-top{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:52px;margin-bottom:48px}
+.ft-logo{font-family:var(--fn);font-size:20px;color:var(--cream);text-decoration:none;display:block;margin-bottom:14px}
+.ft-logo span{color:var(--terra)}
+.ft-desc{font-size:12px;font-weight:300;line-height:1.9;color:rgba(246,241,232,.35)}
+.ft-col h4{font-size:9px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(246,241,232,.22);margin-bottom:16px}
+.ft-col a{display:block;font-size:12px;font-weight:300;color:rgba(246,241,232,.4);text-decoration:none;margin-bottom:10px;transition:color .2s}
+.ft-col a:hover{color:var(--sage-l)}
+.ft-bot{padding-top:24px;border-top:1px solid rgba(246,241,232,.08);display:flex;justify-content:space-between}
+.ft-bot p{font-size:11px;color:rgba(246,241,232,.2);font-weight:300}
+
+/* ── SHARED ── */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}
+.reveal.on{opacity:1;transform:none}
+.reveal-l{opacity:0;transform:translateX(-24px);transition:opacity .8s,transform .8s}
+.reveal-l.on{opacity:1;transform:none}
+.reveal-r{opacity:0;transform:translateX(24px);transition:opacity .8s,transform .8s}
+.reveal-r.on{opacity:1;transform:none}
+.stag>*{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.stag.on>*:nth-child(1){opacity:1;transform:none;transition-delay:.04s}
+.stag.on>*:nth-child(2){opacity:1;transform:none;transition-delay:.1s}
+.stag.on>*:nth-child(3){opacity:1;transform:none;transition-delay:.16s}
+.stag.on>*:nth-child(4){opacity:1;transform:none;transition-delay:.22s}
+.stag.on>*:nth-child(5){opacity:1;transform:none;transition-delay:.28s}
+.stag.on>*:nth-child(6){opacity:1;transform:none;transition-delay:.34s}
+
+/* KEYFRAMES */
+@keyframes clipUp{from{clip-path:inset(0 0 105% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes aUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* MOBILE */
+@media(max-width:960px){
+  nav .nav-links{display:none}
+  .nav-inner{padding:20px 24px}
+  nav.s .nav-inner{padding:14px 24px}
+  .hero-content{grid-template-columns:1fr;padding:0 24px 60px}
+  .hero-r{display:none}
+  .hero-scroll{right:24px}
+  .cred-strip{padding:16px 24px}
+  .cs-sep{display:none}
+  .cs-inner{flex-wrap:wrap;gap:20px;justify-content:flex-start}
+  .disorders,.about,.methods,.how,.booking,.reviews{padding:60px 24px}
+  .dis-header{grid-template-columns:1fr}.dh-p{display:none}
+  .dr-trigger{grid-template-columns:48px 1fr 60px}
+  .dr-age{display:none}
+  .dr-inner{grid-template-columns:48px 1fr}
+  .dr-signs{display:none}
+  .about-inner{grid-template-columns:1fr;gap:40px}
+  .about-r{display:none}
+  .methods-grid{grid-template-columns:1fr}
+  .how-steps{grid-template-columns:1fr 1fr;gap:32px}
+  .how-steps::before{display:none}
+  .booking-inner{grid-template-columns:1fr;gap:40px}
+  .rev-layout{grid-template-columns:1fr}
+  .f-row{grid-template-columns:1fr}
+  footer{padding:48px 24px 28px}
+  .ft-top{grid-template-columns:1fr 1fr;gap:32px}
+  .ft-bot{flex-direction:column;gap:10px}
+  .cw{width:calc(100vw - 32px);right:16px}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-r"></div>
+
+<!-- FLOATS -->
+<div class="floats">
+  <a href="https://wa.me/" class="fl fl-wa" target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/></svg></a>
+  <a href="https://t.me/" class="fl fl-tg" target="_blank"><svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.244-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Логопед<span>·</span>Онлайн</a>
+    <ul class="nav-links">
+      <li><a href="#disorders">Кому помогу</a></li>
+      <li><a href="#about">Специалист</a></li>
+      <li><a href="#booking">Запись</a></li>
+      <li><a href="#reviews">Отзывы</a></li>
+    </ul>
+    <button class="nav-cta" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Записаться</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-grain"></div>
+  <div class="hero-circle"></div>
+  <!-- Animated botanical blob -->
+  <svg class="hero-blob" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+    <path d="M420,220 C440,120 360,40 260,30 C160,20 60,90 40,190 C20,290 80,390 180,420 C280,450 400,320 420,220Z"/>
+  </svg>
+  <!-- Botanical decorative SVG -->
+  <svg class="hero-botanical" width="300" height="500" viewBox="0 0 300 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M150,480 C150,400 148,320 152,240 C156,160 150,100 150,40" stroke="rgba(174,207,178,1)" stroke-width="1" fill="none"/>
+    <path d="M150,380 C120,360 90,340 70,320 C90,338 120,354 150,370" stroke="rgba(174,207,178,1)" stroke-width="0.8" fill="none"/>
+    <path d="M150,375 C178,355 208,336 228,316 C208,334 178,350 150,368" stroke="rgba(174,207,178,1)" stroke-width="0.8" fill="none"/>
+    <path d="M150,300 C118,278 84,260 60,248 C84,262 118,278 150,295" stroke="rgba(174,207,178,1)" stroke-width="0.8" fill="none"/>
+    <path d="M152,296 C182,275 216,258 238,246 C216,260 182,276 152,292" stroke="rgba(174,207,178,1)" stroke-width="0.8" fill="none"/>
+    <path d="M150,220 C126,200 98,186 78,178 C98,190 126,204 150,218" stroke="rgba(174,207,178,1)" stroke-width="0.7" fill="none"/>
+    <path d="M150,217 C172,198 198,184 218,176 C198,188 172,202 150,215" stroke="rgba(174,207,178,1)" stroke-width="0.7" fill="none"/>
+    <path d="M150,155 C134,138 114,127 100,122 C114,132 134,142 150,153" stroke="rgba(174,207,178,1)" stroke-width="0.6" fill="none"/>
+    <path d="M150,153 C166,136 186,125 200,120 C186,130 166,140 150,151" stroke="rgba(174,207,178,1)" stroke-width="0.6" fill="none"/>
+    <circle cx="150" cy="40" r="3" fill="rgba(174,207,178,.5)"/>
+    <circle cx="70" cy="320" r="2" fill="rgba(174,207,178,.4)"/>
+    <circle cx="228" cy="316" r="2" fill="rgba(174,207,178,.4)"/>
+    <circle cx="60" cy="248" r="2" fill="rgba(174,207,178,.3)"/>
+    <circle cx="78" cy="178" r="2" fill="rgba(174,207,178,.3)"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-l">
+      <div class="h-eyebrow">
+        <div class="he-line"></div>
+        <div class="he-text">Логопед · Дефектолог · Психолог</div>
+      </div>
+      <div class="hero-h">
+        <div class="hl hl1"><span>РЕЧЬ -</span></div>
+        <div class="hl hl1"><span>ЭТО</span></div>
+        <div class="hl hl2"><span>БОЛЬШЕ,</span></div>
+        <div class="hl hl2"><span>ЧЕМ СЛОВА</span></div>
+        <div class="hl hl3"><span>Помогаю детям найти свой голос</span></div>
+      </div>
+      <div class="hero-bottom">
+        <p class="hb-desc">Диагностика, коррекция нарушений речи и развития. Индивидуальный подход, реальный результат. Очно и онлайн.</p>
+        <div class="hb-btns">
+          <a href="#booking" class="btn-terra">Записаться</a>
+          <a href="#disorders" class="btn-ghost-d">Кому помогаю</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-r">
+      <div class="hero-photo-frame">
+        <div class="hpf-corner"></div>
+        <div class="hpf-corner-b"></div>
+        <div class="hpf-img">
+          <!-- Placeholder for specialist photo -->
+        </div>
+      </div>
+      <div class="hero-status">
+        <div class="hs-dot"></div>
+        <div class="hs-text">
+          <strong>Ближайшая запись - сегодня</strong>
+          Онлайн доступно из любого города
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="hs-arrow">↓</div><span>Прокрутить</span></div>
+</section>
+
+<!-- CREDENTIALS STRIP -->
+<div class="cred-strip">
+  <div class="cs-inner">
+    <div class="cs-item"><div class="cs-n">8+</div><div class="cs-l">лет<br>практики</div></div>
+    <div class="cs-sep"></div>
+    <div class="cs-item"><div class="cs-n">300+</div><div class="cs-l">детей<br>помогла</div></div>
+    <div class="cs-sep"></div>
+    <div class="cs-item"><div class="cs-n">Очно</div><div class="cs-l">и<br>онлайн</div></div>
+    <div class="cs-sep"></div>
+    <div class="cs-item"><div class="cs-n">3</div><div class="cs-l">специализации:<br>логопед · дефектолог · психолог</div></div>
+    <div class="cs-sep"></div>
+    <div class="cs-item"><div class="cs-n">96%</div><div class="cs-l">родителей<br>рекомендуют</div></div>
+  </div>
+</div>
+
+<!-- DISORDERS ACCORDION -->
+<section class="disorders" id="disorders">
+  <div class="dis-inner">
+    <div class="dis-header">
+      <div class="reveal-l">
+        <div class="dh-tag">Кому помогу</div>
+        <div class="dh-h2">Нарушения,<br>с которыми я работаю</div>
+      </div>
+      <p class="dh-p reveal-r">Нажмите на нарушение - увидите описание и признаки. Это поможет понять, нужен ли специалист вашему ребёнку прямо сейчас.</p>
+    </div>
+    <div class="dis-list reveal">
+      <div class="dis-row">
+        <button class="dr-trigger" onclick="toggleDis(this)">
+          <div class="dr-num">01</div>
+          <div class="dr-name">Задержка речевого развития</div>
+          <div class="dr-age">1.5 - 3 года</div>
+          <div class="dr-icon">+</div>
+        </button>
+        <div class="dr-body">
+          <div class="dr-inner">
+            <div class="dr-spacer"></div>
+            <div class="dr-desc">Ребёнок говорит значительно меньше, чем ровесники. Словарный запас скуден, фраз нет или они очень короткие. Речь непонятна даже близким людям.<div class="dr-cta-wrap"><a href="#booking" class="dr-cta">Записаться на диагностику →</a></div></div>
+            <div class="dr-signs">
+              <div class="dr-sign">В 2 года нет фраз из 2-3 слов</div>
+              <div class="dr-sign">Ребёнок предпочитает жесты словам</div>
+              <div class="dr-sign">Речь непонятна посторонним людям</div>
+              <div class="dr-sign">Нет стремления к общению</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dis-row">
+        <button class="dr-trigger" onclick="toggleDis(this)">
+          <div class="dr-num">02</div>
+          <div class="dr-name">Нарушения звукопроизношения</div>
+          <div class="dr-age">4 - 7 лет</div>
+          <div class="dr-icon">+</div>
+        </button>
+        <div class="dr-body">
+          <div class="dr-inner">
+            <div class="dr-spacer"></div>
+            <div class="dr-desc">Ребёнок неправильно произносит отдельные звуки - картавит, шепелявит, заменяет или пропускает звуки. Чаще всего страдают [р], [л], [с], [ш], [з].<div class="dr-cta-wrap"><a href="#booking" class="dr-cta">Записаться на диагностику →</a></div></div>
+            <div class="dr-signs">
+              <div class="dr-sign">Картавит или шепелявит</div>
+              <div class="dr-sign">Заменяет одни звуки другими</div>
+              <div class="dr-sign">Стесняется своей речи</div>
+              <div class="dr-sign">Сверстники иногда не понимают</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dis-row">
+        <button class="dr-trigger" onclick="toggleDis(this)">
+          <div class="dr-num">03</div>
+          <div class="dr-name">Общее недоразвитие речи (ОНР)</div>
+          <div class="dr-age">3 - 10 лет</div>
+          <div class="dr-icon">+</div>
+        </button>
+        <div class="dr-body">
+          <div class="dr-inner">
+            <div class="dr-spacer"></div>
+            <div class="dr-desc">Сразу несколько компонентов речи нарушены: и звуки, и грамматика, и словарный запас, и связная речь. ОНР требует комплексной, системной работы.<div class="dr-cta-wrap"><a href="#booking" class="dr-cta">Записаться на диагностику →</a></div></div>
+            <div class="dr-signs">
+              <div class="dr-sign">Короткие, аграмматичные фразы</div>
+              <div class="dr-sign">Бедный словарный запас</div>
+              <div class="dr-sign">Трудности с пересказом текста</div>
+              <div class="dr-sign">Нарушения в грамматике</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dis-row">
+        <button class="dr-trigger" onclick="toggleDis(this)">
+          <div class="dr-num">04</div>
+          <div class="dr-name">Заикание</div>
+          <div class="dr-age">3 - 12 лет</div>
+          <div class="dr-icon">+</div>
+        </button>
+        <div class="dr-body">
+          <div class="dr-inner">
+            <div class="dr-spacer"></div>
+            <div class="dr-desc">Судорожные запинки в речи, повторения звуков, слогов или слов. Ребёнок начинает избегать ситуаций общения, теряет уверенность в себе.<div class="dr-cta-wrap"><a href="#booking" class="dr-cta">Записаться на диагностику →</a></div></div>
+            <div class="dr-signs">
+              <div class="dr-sign">Повторяет первый звук или слог</div>
+              <div class="dr-sign">Напряжение мышц лица при речи</div>
+              <div class="dr-sign">Избегает разговора с незнакомыми</div>
+              <div class="dr-sign">Тревожность перед публичной речью</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dis-row">
+        <button class="dr-trigger" onclick="toggleDis(this)">
+          <div class="dr-num">05</div>
+          <div class="dr-name">ЗПР и особенности развития</div>
+          <div class="dr-age">3 - 8 лет</div>
+          <div class="dr-icon">+</div>
+        </button>
+        <div class="dr-body">
+          <div class="dr-inner">
+            <div class="dr-spacer"></div>
+            <div class="dr-desc">Замедленное формирование познавательных функций, внимания, памяти и речи. Требует нейропсихологического подхода и работы с дефектологом-психологом.<div class="dr-cta-wrap"><a href="#booking" class="dr-cta">Записаться на диагностику →</a></div></div>
+            <div class="dr-signs">
+              <div class="dr-sign">Не удерживает внимание</div>
+              <div class="dr-sign">Трудности с запоминанием</div>
+              <div class="dr-sign">Отстаёт от ровесников в развитии</div>
+              <div class="dr-sign">Трудности с самоорганизацией</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dis-row">
+        <button class="dr-trigger" onclick="toggleDis(this)">
+          <div class="dr-num">06</div>
+          <div class="dr-name">Подготовка к школе</div>
+          <div class="dr-age">5 - 8 лет</div>
+          <div class="dr-icon">+</div>
+        </button>
+        <div class="dr-body">
+          <div class="dr-inner">
+            <div class="dr-spacer"></div>
+            <div class="dr-desc">Развитие фонематического слуха, подготовка к чтению и письму, расширение словарного запаса. Успешный старт в первом классе начинается здесь.<div class="dr-cta-wrap"><a href="#booking" class="dr-cta">Записаться на диагностику →</a></div></div>
+            <div class="dr-signs">
+              <div class="dr-sign">Не различает похожие звуки</div>
+              <div class="dr-sign">Трудности с чтением слогов</div>
+              <div class="dr-sign">Плохо пересказывает тексты</div>
+              <div class="dr-sign">Зеркалит буквы при письме</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <!-- Botanical decoration -->
+  <svg class="about-botanical" width="400" height="600" viewBox="0 0 300 500" fill="none">
+    <path d="M150,480 C150,400 148,320 152,240 C156,160 150,100 150,40" stroke="rgba(174,207,178,1)" stroke-width="1" fill="none"/>
+    <path d="M150,380 C120,360 90,340 70,320 C90,338 120,354 150,370" stroke="rgba(174,207,178,1)" stroke-width="0.8" fill="none"/>
+    <path d="M150,375 C178,355 208,336 228,316 C208,334 178,350 150,368" stroke="rgba(174,207,178,1)" stroke-width="0.8" fill="none"/>
+    <path d="M150,300 C118,278 84,260 60,248 C84,262 118,278 150,295" stroke="rgba(174,207,178,1)" stroke-width="0.8" fill="none"/>
+    <path d="M152,296 C182,275 216,258 238,246 C216,260 182,276 152,292" stroke="rgba(174,207,178,1)" stroke-width="0.8" fill="none"/>
+  </svg>
+  <div class="about-inner">
+    <div class="about-l reveal-l">
+      <div class="al-tag">О специалисте</div>
+      <div class="al-h2">Образование,<br>методы, опыт</div>
+      <p class="al-p">Работаю с речевыми нарушениями и задержками развития у детей. На первом приёме всегда провожу диагностику и честно объясняю родителям, что происходит и как будем работать.</p>
+      <p class="al-p">Очно - для глубокой работы. Онлайн - удобно для семей из других городов, и работает не хуже при правильном подходе.</p>
+      <div class="al-quote">
+        <div class="alq-text">«Маникюр - это не набор движений, а продуманная технология» - так и речь: это не слова, а система, которую можно выстроить</div>
+        <div class="alq-src">Из практики</div>
+      </div>
+      <div class="edu-timeline">
+        <div class="et-item">
+          <div class="et-dot">A</div>
+          <div class="et-body">
+            <div class="et-year">2015</div>
+            <div class="et-title">Дефектологический факультет</div>
+            <div class="et-place">Государственный педагогический университет · Специалитет</div>
+          </div>
+        </div>
+        <div class="et-item">
+          <div class="et-dot">B</div>
+          <div class="et-body">
+            <div class="et-year">2018</div>
+            <div class="et-title">Педагог-психолог</div>
+            <div class="et-place">Квалификационный курс · 252 часа</div>
+          </div>
+        </div>
+        <div class="et-item">
+          <div class="et-dot">C</div>
+          <div class="et-body">
+            <div class="et-year">2021</div>
+            <div class="et-title">Нейропсихологический подход</div>
+            <div class="et-place">Авторский курс по программе Семенович А.В.</div>
+          </div>
+        </div>
+        <div class="et-item">
+          <div class="et-dot">D</div>
+          <div class="et-body">
+            <div class="et-year">2023</div>
+            <div class="et-title">РАС и особенности развития</div>
+            <div class="et-place">Сертифицированный куратор программ коррекции</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="about-r reveal-r">
+      <div class="about-photo-stack">
+        <div class="aps-main">
+          <div class="aps-main-img"></div>
+          <div class="aps-label">Специалист</div>
+        </div>
+        <div class="aps-accent">
+          <div class="aps-accent-img"></div>
+        </div>
+        <div class="aps-counter">
+          <div class="apc-n">8+</div>
+          <div class="apc-l">лет<br>практики</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METHODS -->
+<section class="methods" id="methods">
+  <div class="methods-inner">
+    <div class="methods-top reveal">
+      <div class="mt-h">Методы<br>коррекции</div>
+      <p class="mt-p">Доказательные подходы, адаптированные под возраст и особенности конкретного ребёнка.</p>
+    </div>
+    <div class="methods-grid stag">
+      <div class="mc">
+        <div class="mc-num">01</div>
+        <div class="mc-tag">Базовая техника</div>
+        <div class="mc-title">Артикуляционная гимнастика</div>
+        <div class="mc-desc">Укрепление мышц речевого аппарата, постановка и автоматизация звуков через систематические упражнения. Работаем от простого к сложному.</div>
+      </div>
+      <div class="mc">
+        <div class="mc-num">02</div>
+        <div class="mc-tag">Нейропсихология</div>
+        <div class="mc-title">Нейропсихологический подход</div>
+        <div class="mc-desc">Развитие высших психических функций - памяти, внимания, мышления - через движение и специально подобранные упражнения.</div>
+      </div>
+      <div class="mc">
+        <div class="mc-num">03</div>
+        <div class="mc-tag">Игровой формат</div>
+        <div class="mc-title">Игровые технологии</div>
+        <div class="mc-desc">Занятия в игровой форме - ребёнок не чувствует нагрузки, а результат приходит естественно. Дети ждут каждого занятия.</div>
+      </div>
+      <div class="mc">
+        <div class="mc-num">04</div>
+        <div class="mc-tag">Для родителей</div>
+        <div class="mc-title">Домашние задания</div>
+        <div class="mc-desc">После каждого занятия - понятные задания для родителей. Прогресс в 2-3 раза быстрее при ежедневных занятиях дома по 10-15 минут.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="how">
+  <div class="how-inner">
+    <div class="how-head reveal">
+      <div class="how-tag">Как проходит работа</div>
+      <div class="how-h2">От заявки до результата</div>
+    </div>
+    <div class="how-steps stag">
+      <div class="how-step">
+        <div class="hws-ball">1</div>
+        <div class="hws-title">Заявка</div>
+        <div class="hws-desc">Пишете на сайте, в WhatsApp или Telegram. Обсуждаем запрос, договариваемся о времени.</div>
+      </div>
+      <div class="how-step">
+        <div class="hws-ball">2</div>
+        <div class="hws-title">Диагностика</div>
+        <div class="hws-desc">Первое занятие - полная оценка речевого и психического развития ребёнка. Объясняю результаты родителям.</div>
+      </div>
+      <div class="how-step">
+        <div class="hws-ball">3</div>
+        <div class="hws-title">Программа</div>
+        <div class="hws-desc">Составляю индивидуальный план коррекции с конкретными целями и сроками. Показываю, чего ждать.</div>
+      </div>
+      <div class="how-step">
+        <div class="hws-ball">4</div>
+        <div class="hws-title">Результат</div>
+        <div class="hws-desc">Регулярные занятия, динамика видна уже в первый месяц. Родители всегда в курсе прогресса.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <div class="booking-grain"></div>
+  <div class="booking-inner">
+    <div class="bl reveal-l">
+      <div class="bl-tag">Онлайн-запись</div>
+      <h2>Запишитесь<br>на первое<br>занятие</h2>
+      <p>Первое занятие - диагностика. Получите заключение и план работы. Очно и онлайн. Ответим в течение двух часов.</p>
+      <div class="b-contacts">
+        <a href="https://wa.me/" class="bcon" target="_blank">
+          <div class="bcon-icon bci-wa"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+          <div class="bcon-t"><strong>WhatsApp</strong><span>Написать в один клик</span></div>
+        </a>
+        <a href="https://t.me/" class="bcon" target="_blank">
+          <div class="bcon-icon bci-tg"><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg></div>
+          <div class="bcon-t"><strong>Telegram</strong><span>Написать напрямую</span></div>
+        </a>
+        <a href="tel:+" class="bcon">
+          <div class="bcon-icon bci-ph"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div class="bcon-t"><strong>Позвонить</strong><span>+7 (000) 000-00-00</span></div>
+        </a>
+      </div>
+    </div>
+    <div class="bf reveal-r">
+      <div class="bf-h">Запись онлайн</div>
+      <div class="bf-sub">Выберите услугу, дату и время - подтверждение придёт в мессенджер.</div>
+      <div class="srv-chips">
+        <button class="sc sel" onclick="scSel(this)">Диагностика</button>
+        <button class="sc" onclick="scSel(this)">Занятие</button>
+        <button class="sc" onclick="scSel(this)">Консультация</button>
+        <button class="sc" onclick="scSel(this)">Онлайн-занятие</button>
+      </div>
+      <div class="cal-lbl">Выберите дату</div>
+      <div class="cal-nav-row">
+        <button class="cal-nb" onclick="chM(-1)">&#8249;</button>
+        <div class="cal-mn" id="calMN">Май 2026</div>
+        <button class="cal-nb" onclick="chM(1)">&#8250;</button>
+      </div>
+      <div class="cal-g" id="calG">
+        <div class="cal-dw">Пн</div><div class="cal-dw">Вт</div><div class="cal-dw">Ср</div>
+        <div class="cal-dw">Чт</div><div class="cal-dw">Пт</div>
+        <div class="cal-dw" style="color:var(--terra)">Сб</div>
+        <div class="cal-dw" style="color:var(--terra)">Вс</div>
+      </div>
+      <div class="cal-lbl" style="margin-top:8px">Выберите время</div>
+      <div class="t-grid">
+        <button class="t-slot bkd">09:00</button>
+        <button class="t-slot" onclick="tSel(this)">10:00</button>
+        <button class="t-slot" onclick="tSel(this)">11:00</button>
+        <button class="t-slot bkd">12:00</button>
+        <button class="t-slot" onclick="tSel(this)">14:00</button>
+        <button class="t-slot bkd">15:00</button>
+        <button class="t-slot" onclick="tSel(this)">16:00</button>
+        <button class="t-slot" onclick="tSel(this)">17:00</button>
+        <button class="t-slot" onclick="tSel(this)">18:00</button>
+        <button class="t-slot bkd">19:00</button>
+        <button class="t-slot" onclick="tSel(this)">20:00</button>
+        <button class="t-slot" onclick="tSel(this)">21:00</button>
+      </div>
+      <div class="f-row">
+        <div class="f-field"><input type="text" placeholder="Имя родителя"></div>
+        <div class="f-field"><input type="tel" placeholder="Телефон / Telegram"></div>
+      </div>
+      <div class="f-row">
+        <div class="f-field"><select><option value="" disabled selected>Возраст ребёнка</option><option>До 2 лет</option><option>2-3 года</option><option>3-5 лет</option><option>5-7 лет</option><option>7+ лет</option></select></div>
+        <div class="f-field"><select><option value="" disabled selected>Формат</option><option>Онлайн</option><option>Очно</option></select></div>
+      </div>
+      <button class="f-submit">Записаться на приём</button>
+      <p class="f-note">Подтверждение в мессенджер · Напоминание за день</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="rev-inner">
+    <div class="rev-head reveal">
+      <div>
+        <div class="rh-tag">Отзывы родителей</div>
+        <div class="rh-h2">Результаты<br>детей</div>
+      </div>
+      <a href="#" class="rh-link">Все отзывы →</a>
+    </div>
+    <div class="rev-layout stag">
+      <div class="rev-featured">
+        <div>
+          <div class="rf-result"><div class="rfr-label">Результат ребёнка</div><div class="rfr-text">За 4 месяца поставили [р] и [л]. Сын сам просится на занятия.</div></div>
+          <div class="rf-quote">«Искали логопеда долго - везде шаблонно. Здесь с первой встречи объяснили, в чём именно проблема и что будем делать. Никакой воды - только конкретика и результат.»</div>
+        </div>
+        <div class="rf-author">
+          <div class="rfa-av">М</div>
+          <div>
+            <div class="rfa-name">Мария, мама Артёма (5 лет)</div>
+            <div class="rfa-sub">Нарушение звукопроизношения</div>
+            <div class="rfa-stars"><span class="rfa-star">★</span><span class="rfa-star">★</span><span class="rfa-star">★</span><span class="rfa-star">★</span><span class="rfa-star">★</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="rev-col">
+        <div class="rv">
+          <div class="rv-result"><div class="rvr-l">Результат</div><div class="rvr-t">С ОНР 2 уровня через год - возрастная норма, обычный первый класс.</div></div>
+          <div class="rv-text">«После года занятий дочь поступила в обычный первый класс и учится хорошо. Думали, что школа будет под угрозой.»</div>
+          <div class="rv-author"><div class="rva-av">А</div><div><div class="rva-name">Анна, мама Полины (7 лет)</div><div class="rva-sub">ОНР 2-3 уровня</div><div class="rva-stars"><span>★★★★★</span></div></div></div>
+        </div>
+        <div class="rv">
+          <div class="rv-result"><div class="rvr-l">Результат · Онлайн</div><div class="rvr-t">6 месяцев онлайн - речь стала понятной, словарь вырос вдвое.</div></div>
+          <div class="rv-text">«Живём в маленьком городе. Онлайн сначала пугал, но занятия работают ничуть не хуже. Прогресс очевиден.»</div>
+          <div class="rv-author"><div class="rva-av">Е</div><div><div class="rva-name">Екатерина, мама Дениса (3.5 года)</div><div class="rva-sub">ЗРР · Онлайн</div><div class="rva-stars"><span>★★★★★</span></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-inner">
+    <div class="ft-top">
+      <div>
+        <a href="#" class="ft-logo">Логопед<span>·</span>Онлайн</a>
+        <p class="ft-desc">Помогаю детям найти свой голос. Логопед · Дефектолог · Педагог-психолог. Очно и онлайн.</p>
+      </div>
+      <div class="ft-col"><h4>Нарушения</h4><a href="#">Задержка речи</a><a href="#">Звукопроизношение</a><a href="#">ОНР</a><a href="#">Заикание</a><a href="#">ЗПР</a></div>
+      <div class="ft-col"><h4>Специалист</h4><a href="#">Образование</a><a href="#">Методы</a><a href="#">Как проходят занятия</a><a href="#">Отзывы</a></div>
+      <div class="ft-col"><h4>Контакты</h4><a href="#">WhatsApp</a><a href="#">Telegram</a><a href="#">+7 (000) 000-00-00</a><a href="#">ВКонтакте</a></div>
+    </div>
+    <div class="ft-bot">
+      <p>© 2026 · Логопед-дефектолог</p>
+      <p>Политика конфиденциальности</p>
+    </div>
+  </div>
+</footer>
+
+<!-- AI CHAT -->
+<button class="chat-btn" onclick="tgChat()">
+  <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  <span class="chat-badge">AI</span>
+</button>
+<div class="cw" id="cw">
+  <div class="cwh">
+    <div class="cwhi"><div class="cwh-av">Л</div><div><div class="cwh-name">Помощник логопеда</div><div class="cwh-st"><span class="cwh-dot"></span>Онлайн</div></div></div>
+    <button class="cwh-x" onclick="tgChat()">×</button>
+  </div>
+  <div class="cw-msgs" id="cwM"><div class="cm bot">Здравствуйте! Помогу подобрать занятие, отвечу на вопросы. Что вас интересует?</div></div>
+  <div class="cw-q" id="cwQ">
+    <button class="cwq" onclick="qm(this,'Как проходит диагностика?')">Диагностика</button>
+    <button class="cwq" onclick="qm(this,'Работает ли онлайн?')">Онлайн</button>
+    <button class="cwq" onclick="qm(this,'Сколько стоит занятие?')">Цены</button>
+    <button class="cwq" onclick="qm(this,'В 2.5 года нет слов - нужен логопед?')">Нужен ли логопед?</button>
+  </div>
+  <div class="cw-row">
+    <input class="cw-inp" id="cwI" type="text" placeholder="Ваш вопрос..." onkeydown="if(event.key==='Enter')snd()">
+    <button class="cw-send" onclick="snd()"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+  </div>
+</div>
+
+<script>
+/* CURSOR */
+const C=document.getElementById('cur'),CR=document.getElementById('cur-r');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;C.style.cssText=`left:${mx-6}px;top:${my-6}px`});
+(function l(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;CR.style.cssText=`left:${rx-18}px;top:${ry-18}px`;requestAnimationFrame(l)})();
+document.querySelectorAll('a,button,.dis-row,.rv,.rev-featured,.mc,.how-step,.et-item,.bcon').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{C.classList.add('h');CR.classList.add('h')});
+  el.addEventListener('mouseleave',()=>{C.classList.remove('h');CR.classList.remove('h')});
+});
+
+/* NAV */
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('s',scrollY>80));
+
+/* REVEAL */
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.07});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r,.stag').forEach(el=>io.observe(el));
+
+/* DISORDERS ACCORDION */
+function toggleDis(btn){
+  const row=btn.closest('.dis-row'),isOpen=row.classList.contains('open');
+  document.querySelectorAll('.dis-row').forEach(r=>r.classList.remove('open'));
+  if(!isOpen)row.classList.add('open');
+}
+
+/* BOOKING */
+function scSel(el){document.querySelectorAll('.sc').forEach(s=>s.classList.remove('sel'));el.classList.add('sel')}
+function tSel(el){document.querySelectorAll('.t-slot').forEach(t=>t.classList.remove('sel'));el.classList.add('sel')}
+
+/* CALENDAR */
+let cd=new Date(2026,4,1);
+const MNS=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+function renderCal(){
+  const g=document.getElementById('calG');
+  document.getElementById('calMN').textContent=MNS[cd.getMonth()]+' '+cd.getFullYear();
+  while(g.children.length>7)g.removeChild(g.lastChild);
+  const y=cd.getFullYear(),m=cd.getMonth();
+  const first=new Date(y,m,1).getDay(),start=first===0?6:first-1;
+  const days=new Date(y,m+1,0).getDate(),today=new Date();
+  for(let i=0;i<start;i++){const d=document.createElement('div');d.className='cal-d dim';g.appendChild(d)}
+  for(let d=1;d<=days;d++){
+    const el=document.createElement('button');el.textContent=d;el.className='cal-d';
+    const isPast=new Date(y,m,d)<new Date(today.getFullYear(),today.getMonth(),today.getDate());
+    if(isPast)el.classList.add('past');
+    else if(today.getFullYear()===y&&today.getMonth()===m&&today.getDate()===d)el.classList.add('tod');
+    el.addEventListener('click',()=>{document.querySelectorAll('.cal-d').forEach(x=>x.classList.remove('sel'));el.classList.add('sel')});
+    g.appendChild(el);
+  }
+}
+function chM(d){cd=new Date(cd.getFullYear(),cd.getMonth()+d,1);renderCal()}
+renderCal();
+
+/* AI CHAT */
+let chatOpen=false;
+function tgChat(){chatOpen=!chatOpen;document.getElementById('cw').classList.toggle('open',chatOpen)}
+const LR={
+  'диагностика':'Первое занятие - диагностика (60 мин). Оцениваю уровень речевого и психического развития, смотрю на звуки, словарный запас, грамматику. По итогам - заключение и план работы. Стоимость - 2 500 ₽.',
+  'онлайн':'Да, онлайн работает! Для большинства нарушений онлайн не уступает очному формату. Нужен только ноутбук или планшет и хорошая связь. Для малышей до 3 лет часть занятия провожу через родителей.',
+  'сколько стоит':'Диагностика - 2 500 ₽ (60 мин). Индивидуальное занятие - 1 800 ₽ (45 мин). Консультация для родителей - 1 500 ₽. Есть абонементы со скидкой.',
+  'цены':'Диагностика - 2 500 ₽ (60 мин). Занятие - 1 800 ₽ (45 мин). Консультация - 1 500 ₽.',
+  'нет слов':'В 2.5 года должно быть около 200-300 слов и простые фразы. Если меньше - лучше прийти на диагностику. Ранняя коррекция всегда эффективнее.',
+  'нужен ли логопед':'В 2.5 года должно быть 200-300 слов и фразы из 2-3 слов. Если меньше - приходите на диагностику. Ранняя коррекция всегда даёт лучший результат.',
+  'как записаться':'Заполните форму на сайте или напишите в WhatsApp/Telegram - кнопки слева. Ответим в течение 2 часов. Первое занятие - диагностика.',
+};
+async function snd(){
+  const inp=document.getElementById('cwI'),text=inp.value.trim();
+  if(!text)return;
+  addM(text,'user');inp.value='';
+  document.getElementById('cwQ').style.display='none';
+  const t=addTyp();
+  const k=Object.keys(LR).find(k=>text.toLowerCase().includes(k));
+  if(k){setTimeout(()=>{t.remove();addM(LR[k],'bot')},700);return}
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20260514',max_tokens:1000,
+        system:'Ты помощник логопеда-дефектолога. Отвечай кратко (2-3 предложения), тепло, на русском языке. Специалист: логопед-дефектолог-психолог, 8+ лет, 300+ детей. Услуги: диагностика 2500₽/60мин, занятие 1800₽/45мин, консультация 1500₽. Очно и онлайн. Нарушения: ЗРР, ОНР, звукопроизношение, заикание, ЗПР, подготовка к школе.',
+        messages:[{role:'user',content:text}]})});
+    const d=await r.json();t.remove();addM(d.content?.[0]?.text||'Напишите в WhatsApp - ответим быстро!','bot');
+  }catch{t.remove();addM('Напишите в WhatsApp или заполните форму - ответим в течение 2 часов.','bot')}
+}
+function qm(btn,text){btn.remove();document.getElementById('cwI').value=text;snd()}
+function addM(text,role){const d=document.getElementById('cwM'),m=document.createElement('div');m.className='cm '+role;m.textContent=text;d.appendChild(m);d.scrollTop=d.scrollHeight;return m}
+function addTyp(){const d=document.getElementById('cwM'),m=document.createElement('div');m.className='cw-typ';m.innerHTML='<span></span><span></span><span></span>';d.appendChild(m);d.scrollTop=d.scrollHeight;return m}
+</script>
+</body>
+</html>
